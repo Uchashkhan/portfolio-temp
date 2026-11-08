@@ -7,23 +7,23 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    period: "2025 — NOW",
+    period: "Sep 2025 — NOW",
     company: "Shikho",
-    role: "Product Designer",
+    role: "Product Designer II",
   },
   {
-    period: "2024 — 2025",
+    period: "Jun 2024 — Sep 2025",
     company: "CADEA",
     role: "UX Designer",
     detail: "Remote",
   },
   {
-    period: "2023 — 2024",
+    period: "Jul 2023 — Aug 2024",
     company: "Bini Fintech Limited",
     role: "Product Designer",
   },
   {
-    period: "2021 — 2023",
+    period: "Nov 2021 — Jun 2023",
     company: "Antopolis",
     role: "UX Designer",
   },
