@@ -5,7 +5,7 @@ import { projects } from "@/data/projects";
 function ReportVisual({ variant, alt, src }: { variant: string; alt: string; src: string }) {
   return (
     <div className={`report-visual report-visual--${variant}`}>
-      <Image src={src} alt={alt} fill sizes="(max-width: 767px) 100vw, 70vw" />
+      <Image src={src} alt={alt} fill sizes="(max-width: 767px) 88vw, (max-width: 1600px) 33vw, 520px" />
     </div>
   );
 }
@@ -29,7 +29,7 @@ export function ReportCardCaseStudy() {
           {reportCardCaseStudy.metadata.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
         <div className="report-hero-visual" data-reveal="frame">
-          <Image src="/projects/report-card-case/report-card-overview.png" alt="Shikho Report Card overview with scores, progress, trends and subject performance" width={3266} height={1680} priority sizes="(max-width: 767px) 100vw, 96vw" />
+          <Image src="/projects/report-card-case/report-card-overview.png" alt="Shikho Report Card overview with scores, progress, trends and subject performance" width={3266} height={1680} priority sizes="(max-width: 767px) 100vw, (max-width: 1600px) 96vw, 1520px" />
         </div>
       </section>
 
@@ -38,20 +38,20 @@ export function ReportCardCaseStudy() {
 
       <section className="report-story report-story--hierarchy page-shell section-block">
         <div className="case-story-copy" data-reveal="copy"><span className="eyebrow">{hierarchy.number} / Design decision</span><h2>{hierarchy.title}</h2><p>{hierarchy.copy}</p></div>
-        <div className="report-hierarchy-visual" data-reveal="frame"><Image src="/projects/report-card-case/report-performance-breakdown.png" alt="Shikho Report Card subject performance and chapter breakdown" width={2992} height={1972} sizes="(max-width: 767px) 100vw, 60vw" /></div>
+        <div className="report-hierarchy-visual" data-reveal="frame"><Image src="/projects/report-card-case/report-performance-breakdown.png" alt="Shikho Report Card subject performance and chapter breakdown" width={2992} height={1972} sizes="(max-width: 767px) 100vw, (max-width: 1600px) 60vw, 900px" /></div>
       </section>
 
       <section className="report-story report-story--clarity page-shell section-block">
-        <div className="report-clarity-visual" data-reveal="frame"><Image src="/projects/report-card-case/report-focus-areas.png" alt="Shikho Report Card focus areas for missed classes and weak topics" width={2992} height={1972} sizes="(max-width: 767px) 100vw, 60vw" /></div>
+        <div className="report-clarity-visual" data-reveal="frame"><Image src="/projects/report-card-case/report-focus-areas.png" alt="Shikho Report Card focus areas for missed classes and weak topics" width={2992} height={1972} sizes="(max-width: 767px) 100vw, (max-width: 1600px) 60vw, 900px" /></div>
         <div className="case-story-copy" data-reveal="copy"><span className="eyebrow">{clarity.number} / Design decision</span><h2>{clarity.title}</h2><p>{clarity.copy}</p></div>
       </section>
 
       <section className="report-story report-story--action page-shell section-block">
         <div className="case-story-copy" data-reveal="copy"><span className="eyebrow">{action.number} / Design decision</span><h2>{action.title}</h2><p>{action.copy}</p></div>
-        <div className="report-action-visual" data-reveal="frame"><Image src="/projects/report-card-case/report-improvement-guidance.png" alt="Shikho Report Card improvement areas and recommended learning content" width={2992} height={1972} sizes="(max-width: 767px) 100vw, 60vw" /></div>
+        <div className="report-action-visual" data-reveal="frame"><Image src="/projects/report-card-case/report-improvement-guidance.png" alt="Shikho Report Card improvement areas and recommended learning content" width={2992} height={1972} sizes="(max-width: 767px) 100vw, (max-width: 1600px) 60vw, 900px" /></div>
       </section>
 
-      <section className="case-system page-shell section-block" data-reveal="panel"><span className="eyebrow">Designed for changing levels of data</span><div className="case-system-content"><p>{reportCardCaseStudy.system}</p><div className="case-system-screen report-system-visual"><Image src="/projects/report-card-case/report-performance-trend.png" alt="Shikho Report Card quarter-by-quarter performance trend" width={1826} height={1972} sizes="(max-width: 767px) 100vw, 32vw" /></div></div></section>
+      <section className="case-system page-shell section-block" data-reveal="panel"><span className="eyebrow">Designed for changing levels of data</span><div className="case-system-content"><p>{reportCardCaseStudy.system}</p><div className="case-system-screen report-system-visual"><Image src="/projects/report-card-case/report-performance-trend.png" alt="Shikho Report Card quarter-by-quarter performance trend" width={1826} height={1972} sizes="(max-width: 767px) 100vw, (max-width: 1600px) 32vw, 450px" /></div></div></section>
       <section className="report-leaderboard page-shell section-block">
         <div className="case-story-copy" data-reveal="copy"><span className="eyebrow">Performance in context</span><h2>Showing rank without making it the whole report.</h2><p>The Report Card also includes a dedicated leaderboard view, giving students a separate place to explore nationwide ranking alongside the more personal performance and learning-detail views.</p></div>
         <div className="report-leaderboard-visual" data-reveal="frame"><ReportVisual variant="leaderboard" src="/projects/report-card-case/report-leaderboard-detail.png" alt="Shikho Report Card nationwide leaderboard" /></div>

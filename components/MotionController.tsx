@@ -46,17 +46,7 @@ export function MotionController() {
       },
     );
 
-    revealGroups.forEach((group, trigger) => {
-      const bounds = trigger.getBoundingClientRect();
-
-      if (bounds.top < window.innerHeight * 0.92) {
-        requestAnimationFrame(() => {
-          group.forEach((element) => element.classList.add("is-visible"));
-        });
-      } else {
-        observer.observe(trigger);
-      }
-    });
+    revealGroups.forEach((_, trigger) => observer.observe(trigger));
 
     return () => {
       observer.disconnect();

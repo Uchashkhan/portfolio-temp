@@ -14,9 +14,9 @@ export function MoreWorkCta() {
           href={moreWorkUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Explore more work in Figma (opens in a new tab)"
+          aria-label="Explore portfolio in Figma (opens in a new tab)"
         >
-          Explore more work <span aria-hidden="true">↗</span>
+          Explore portfolio in Figma <span aria-hidden="true">↗</span>
         </a>
       </div>
     </section>

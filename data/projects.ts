@@ -10,7 +10,6 @@ export type Project = {
   gridSpan: "narrow" | "wide" | "full";
   theme: "ink" | "paper" | "stone" | "graphite" | "warm";
   href: string | null;
-  featured: boolean;
   monogram: string;
 };
 
@@ -28,7 +27,6 @@ export const projects: Project[] = [
     gridSpan: "narrow",
     theme: "ink",
     href: "/work/shikho-app-redesign",
-    featured: true,
     monogram: "SHIKHO",
   },
   {
@@ -44,7 +42,6 @@ export const projects: Project[] = [
     gridSpan: "wide",
     theme: "paper",
     href: "/work/shikho-report-card",
-    featured: true,
     monogram: "REPORT / 26",
   },
   {
@@ -60,7 +57,6 @@ export const projects: Project[] = [
     gridSpan: "wide",
     theme: "stone",
     href: "https://www.figma.com/design/19G6bEKqEvSm4SDCmZGFlL/Portfolio-Showcase?node-id=5-29",
-    featured: true,
     monogram: "CADEA",
   },
   {
@@ -76,7 +72,6 @@ export const projects: Project[] = [
     gridSpan: "narrow",
     theme: "graphite",
     href: "https://www.figma.com/design/19G6bEKqEvSm4SDCmZGFlL/Portfolio-Showcase?node-id=5-28",
-    featured: true,
     monogram: "BINI / 04",
   },
 ];

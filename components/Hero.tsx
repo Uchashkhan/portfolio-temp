@@ -4,15 +4,14 @@ export function Hero() {
       <div className="hero-inner">
         <p className="eyebrow hero-eyebrow">Product Designer</p>
         <h1 id="hero-title">
-          <span>I make digital</span> <span>products easier</span>{" "}
-          <span>to understand</span> <span>and better to use.</span>
+          <span>I design clear</span> <span>experiences for</span>{" "}
+          <span>learning, finance,</span> <span>and complex software.</span>
         </h1>
         <div className="hero-foot">
           <p>
             <span>
-              Currently designing learning experiences at <strong>Shikho</strong>.
+              Currently Product Designer II at <strong>Shikho</strong>.
             </span>
-            <span>Previously worked across fintech, engineering software, and e-commerce.</span>
             <span>Based in Dhaka, Bangladesh.</span>
           </p>
           <a className="scroll-cue" href="#selected-work">

@@ -23,13 +23,18 @@ export function CursorController() {
       position.x += (target.x - position.x) * 0.18;
       position.y += (target.y - position.y) * 0.18;
       cursor.style.transform = `translate3d(${position.x}px, ${position.y}px, 0) translate(-50%, -50%)`;
-      frame = requestAnimationFrame(render);
+      if (Math.abs(target.x - position.x) > 0.1 || Math.abs(target.y - position.y) > 0.1) {
+        frame = requestAnimationFrame(render);
+      } else {
+        frame = 0;
+      }
     };
 
     const handleMove = (event: PointerEvent) => {
       target.x = event.clientX;
       target.y = event.clientY;
       cursor.classList.add("is-visible");
+      if (!frame) frame = requestAnimationFrame(render);
 
       const element = event.target as Element | null;
       const isInteractive = Boolean(
@@ -45,6 +50,8 @@ export function CursorController() {
     };
 
     const hide = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
       cursor.classList.remove("is-visible", "is-active", "is-on-dark");
     };
 
@@ -52,7 +59,6 @@ export function CursorController() {
     document.addEventListener("pointermove", handleMove, { passive: true });
     document.addEventListener("pointerleave", hide);
     window.addEventListener("blur", hide);
-    frame = requestAnimationFrame(render);
 
     return () => {
       cancelAnimationFrame(frame);

@@ -17,10 +17,10 @@ function ProjectVisual({ project, index }: ProjectCardProps) {
           fill
           sizes={
             project.gridSpan === "full"
-              ? "(max-width: 767px) 100vw, 94vw"
+              ? "(max-width: 767px) 100vw, (max-width: 1600px) 94vw, 1520px"
               : project.gridSpan === "wide"
-                ? "(max-width: 767px) 100vw, 58vw"
-                : "(max-width: 767px) 100vw, 42vw"
+                ? "(max-width: 767px) 100vw, (max-width: 1600px) 58vw, 920px"
+                : "(max-width: 767px) 100vw, (max-width: 1600px) 42vw, 660px"
           }
           className="project-image"
         />
@@ -29,7 +29,10 @@ function ProjectVisual({ project, index }: ProjectCardProps) {
       )}
       {project.href ? (
         <span className="project-view">
-          View project <span aria-hidden="true">↗</span>
+          {project.href.startsWith("https://www.figma.com/")
+            ? "View designs in Figma"
+            : "Read case study"}{" "}
+          <span aria-hidden="true">{project.href.startsWith("http") ? "↗" : "→"}</span>
         </span>
       ) : null}
     </div>

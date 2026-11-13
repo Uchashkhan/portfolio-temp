@@ -2,7 +2,7 @@ import { SectionLabel } from "@/components/SectionLabel";
 import { ProfileVisual } from "./ProfileVisual";
 
 const details = [
-  { label: "Currently", value: "Product Designer · Shikho" },
+  { label: "Currently", value: "Product Designer II · Shikho" },
   { label: "Based in", value: "Dhaka, Bangladesh" },
   {
     label: "Focus",
@@ -25,7 +25,7 @@ export function AboutSection() {
         <div className="about-stack" data-reveal="panel">
           <div className="about-copy-panel">
             <p className="about-greeting">Hi, I&apos;m Uchash.</p>
-            <p>I&apos;m a Product Designer based in Dhaka, currently working at Shikho. I&apos;ve designed products across education, fintech, engineering software and e-commerce — from consumer mobile experiences to tools built for technical users.</p>
+            <p>My work focuses on organizing complex information, making interactions easier to follow, and designing interfaces that help people understand what to do next.</p>
           </div>
 
           <dl className="about-details">

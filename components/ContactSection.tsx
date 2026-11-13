@@ -8,10 +8,10 @@ export function ContactSection() {
         Contact
       </SectionLabel>
       <div className="contact-layout" data-reveal="contact">
-        <p className="contact-statement">Let&apos;s make something useful.</p>
+        <p className="contact-statement">Let&apos;s talk product design.</p>
         <div className="contact-actions">
           <p className="contact-support">
-            If you&apos;re building a thoughtful product, I&apos;d love to hear about it.
+            If you&apos;re hiring a product designer, I&apos;d love to hear about the role and your team.
           </p>
           <a className="contact-primary" href={`mailto:${siteConfig.email}`}>
             Let&apos;s talk <span aria-hidden="true">↗</span>

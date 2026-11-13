@@ -58,14 +58,14 @@ export function ShikhoCaseStudy() {
         </div>
         <div className="case-routine-visual" data-reveal="frame">
           <div className="case-routine-main">
-            <Image src={routineStory.images[0]} alt={routineStory.alt[0]} width={2992} height={1972} />
+            <Image src={routineStory.images[0]} alt={routineStory.alt[0]} width={2992} height={1972} sizes="(max-width: 767px) 100vw, (max-width: 1600px) 58vw, 900px" />
           </div>
         </div>
       </section>
 
       <section className="case-story case-story--subjects page-shell section-block">
         <div className="case-subjects-visual" data-reveal="frame">
-          <Image src={subjectsStory.images[0]} alt={subjectsStory.alt[0]} width={976} height={1846} />
+          <Image src={subjectsStory.images[0]} alt={subjectsStory.alt[0]} width={976} height={1846} sizes="(max-width: 767px) 88vw, 432px" />
         </div>
         <div className="case-story-copy" data-reveal="copy">
           <span className="eyebrow">{subjectsStory.number} / Design decision</span>
@@ -81,6 +81,7 @@ export function ShikhoCaseStudy() {
             alt="Shikho course progress and feature modules"
             width={2992}
             height={1972}
+            sizes="(max-width: 767px) 100vw, (max-width: 1600px) 58vw, 900px"
           />
         </div>
         <div className="case-story-copy" data-reveal="copy">
@@ -100,6 +101,7 @@ export function ShikhoCaseStudy() {
               alt="Shikho mobile homepage welcome and profile setup state"
               width={1209}
               height={863}
+              sizes="(max-width: 767px) 100vw, (max-width: 1600px) 30vw, 450px"
             />
           </div>
         </div>
