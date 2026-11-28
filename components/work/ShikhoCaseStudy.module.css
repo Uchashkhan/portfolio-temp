@@ -4,6 +4,15 @@
   --study-mat: #eaece7;
 }
 
+.study:global(.case-study) {
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.next:global(.case-next) {
+  margin-top: clamp(1.25rem, 2.5vw, 2.5rem);
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+}
+
 .hero, .sequence, .featured, .compact, .progress, .recovery, .components {
   display: grid;
   gap: clamp(.85rem, 2vw, 1.75rem);

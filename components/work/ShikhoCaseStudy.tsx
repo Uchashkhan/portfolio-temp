@@ -233,7 +233,7 @@ export function ShikhoCaseStudy() {
         </div>
       </section>
 
-      <section className={`page-shell ${styles.reflection}`} aria-labelledby="shikho-reflection" data-reveal="copy">
+      <section className={`page-shell ${styles.reflection}`} aria-labelledby="shikho-reflection">
         <h2 id="shikho-reflection">The homepage is more than a collection of modules.</h2>
         <div className={styles.prose}>
           <p>The most important shift was to approach the homepage as a decision point. What matters to this student right now? What can they access? What should happen next?</p>
@@ -241,14 +241,14 @@ export function ShikhoCaseStudy() {
         </div>
       </section>
 
-      <section className="case-next page-shell" data-reveal="contact">
+      <nav className={`case-next page-shell ${styles.next}`} aria-label="Next project">
         <span className="eyebrow">Next project</span>
         {nextProject?.href && (
           <a className="case-next-link" href={nextProject.href}>
             {nextProject.title} <span aria-hidden="true">→</span>
           </a>
         )}
-      </section>
+      </nav>
     </main>
   );
 }
