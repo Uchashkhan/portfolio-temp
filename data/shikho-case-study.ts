@@ -4,7 +4,7 @@ export const shikhoCaseStudy = {
   title: "Shikho App Redesign",
   eyebrow: "Product Design · EdTech · 2026",
   headline: "One home. Many learning journeys.",
-  introduction: "Redesigning Shikho’s mobile homepage into an adaptive learning experience that helps students discover, continue and manage their learning through a centralized component architecture.",
+  introduction: "Redesigning Shikho’s mobile homepage so students can discover, continue and manage their learning as their needs and access change.",
   metadata: [
     ["Role", "Product Designer"],
     ["Product", "Shikho"],
@@ -13,25 +13,21 @@ export const shikhoCaseStudy = {
   ],
   context: [
     "For Shikho students, the homepage is the starting point for learning. It connects classes, subjects, practice activities, academic progress and essential learning tools.",
-    "But not every student arrives with the same intention or access. Some are exploring Shikho for the first time, some are actively enrolled, and others are returning after their trial or subscription has expired.",
-    "The redesign needed to accommodate these different contexts without making the experience feel fragmented.",
+    "New students arrive to explore, enrolled students come to learn, and returning students may find their access has changed. The homepage needed to prioritize the next useful action while staying familiar across those conditions.",
   ],
-  challenge: {
-    title: "When everything is useful, the next step still has to be obvious.",
-    copy: "Routine, classes, subjects, course progress and supporting tools all belong on the homepage. The challenge was to establish a hierarchy that prioritizes the student’s next useful action while adapting to changes in their learning and access.",
-  },
-  role: [
-    "Defined information hierarchy and content priorities across homepage modules.",
-    "Designed contextual homepage experiences for different learning and access conditions.",
-    "Shaped interaction behavior, user journeys and conditional UI states.",
-    "Established centralized, reusable component-level patterns for the homepage redesign.",
-    "Collaborated with Product and Engineering to align design decisions with implementation requirements.",
-  ],
+  challenge: "When everything is useful, the next step still has to be obvious.",
+  contribution: "I defined the homepage hierarchy, designed the contextual journeys and interaction states, and established reusable components. I worked with Product and Engineering to align the designs with implementation.",
   outcome: [
     "The homepage redesign shipped as part of the redesigned Shikho app, bringing daily learning, academic progress and supporting tools together into a more coherent starting point for students.",
     "The broader design work established a reusable foundation for multiple learning contexts, access conditions and exceptional states. The component audit documents the scope of that foundation.",
   ],
 } as const;
+
+export const shikhoDesignScope = [
+  ["Component sets", 41],
+  ["Designed variants", 255],
+  ["Homepage contexts", 7],
+] as const;
 
 export type ShikhoFigure = readonly [asset: keyof typeof shikhoImages, label: string, description?: string];
 
@@ -47,8 +43,8 @@ export const homepageContexts = [
 
 export const homepageHierarchy = [
   ["orientation", "Orientation", "Course context, identity and relevant prompts."],
-  ["home-routine", "Routine", "Today’s learning activities and the upcoming schedule."],
-  ["home-subjects", "Priority Subjects", "Personalized continuation of ongoing study."],
-  ["home-progress", "Course Progress", "Academic progress and quarter availability."],
-  ["home-tools", "Supporting Tools", "Additional learning resources and features."],
+  ["home-routine", "Daily routine", "Today’s learning activities and the upcoming schedule."],
+  ["home-subjects", "Priority subjects", "Personalized continuation of ongoing study."],
+  ["home-progress", "Course progress", "Academic progress and quarter availability."],
+  ["home-tools", "Supporting tools", "Additional learning resources and features."],
 ] as const satisfies readonly ShikhoFigure[];

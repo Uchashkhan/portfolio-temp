@@ -1,254 +1,270 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { ShikhoArchitecture } from "./ShikhoArchitecture";
+import { ShikhoExperienceExplorer } from "./ShikhoExperienceExplorer";
 import { Visual } from "./ShikhoVisual";
-import { homepageContexts, homepageHierarchy, shikhoCaseStudy, type ShikhoFigure } from "@/data/shikho-case-study";
+import { homepageHierarchy, shikhoCaseStudy, shikhoDesignScope } from "@/data/shikho-case-study";
 import { projects } from "@/data/projects";
 import styles from "./ShikhoCaseStudy.module.css";
 
-function Sequence({ items, variant = "sequence" }: {
-  items: readonly ShikhoFigure[];
-  variant?: "sequence" | "compact" | "featured" | "components" | "recovery" | "progress";
-}) {
-  const scrollable = variant !== "components";
-  return (
-    <div data-reveal="frame">
-      {scrollable && <p className={styles.scrollHint}>Scroll sideways to see all {items.length} views <span aria-hidden="true">→</span></p>}
-      <div className={styles[variant]} tabIndex={scrollable ? 0 : undefined} role={scrollable ? "group" : undefined} aria-label={scrollable ? items.map(([, label]) => label).join(", ") : undefined}>
-        {items.map((item) => <Visual key={item[0]} item={item} />)}
-      </div>
-    </div>
-  );
-}
+const study = shikhoCaseStudy;
+const anatomyHeights = {
+  orientation: 280,
+  "home-routine": 208,
+  "home-subjects": 248,
+  "home-progress": 256,
+  "home-tools": 230,
+} as const;
 
-function Story({ id, label, title, copy, children, subheading = false }: {
-  id: string;
-  label: string;
-  title: string;
-  copy: readonly string[];
-  children: ReactNode;
-  subheading?: boolean;
-}) {
-  const Heading = subheading ? "h3" : "h2";
+function SectionHead({ id, title, children }: { id: string; title: string; children?: ReactNode }) {
   return (
-    <section className={`page-shell ${styles.story}`} aria-labelledby={id}>
-      <header className={styles.lead} data-reveal="copy">
-        <div>
-          <p className="eyebrow">{label}</p>
-          <Heading id={id}>{title}</Heading>
-        </div>
-        <div className={styles.prose}>{copy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-      </header>
+    <header className={styles.sectionHead}>
+      <h2 id={id}>{title}</h2>
       {children}
-    </section>
-  );
-}
-
-function ChapterHeading({ id, number, children }: { id: string; number: string; children: ReactNode }) {
-  return (
-    <header className={`page-shell ${styles.chapter}`}>
-      <p className="eyebrow">Chapter {number}</p>
-      <h2 id={id}>{children}</h2>
     </header>
   );
 }
 
+function LearningExperience() {
+  return (
+    <section id="learning" className={styles.section} aria-labelledby="learning-title">
+      <SectionHead id="learning-title" title="Making the next learning action obvious">
+        <p>The active-learning homepage helps students orient themselves, find today’s work and pick up where they left off.</p>
+      </SectionHead>
+
+      <div className={styles.anatomy}>
+        <header className={styles.anatomyIntro}>
+          <h3>Homepage anatomy</h3>
+          <p>Five regions of the Paid User homepage, from course orientation to supporting tools.</p>
+        </header>
+        <ol className={styles.hierarchy}>
+          {homepageHierarchy.map(([key, label, description]) => (
+            <li key={key}>
+              <Visual
+                item={[key, label]}
+                crop={[0, anatomyHeights[key]]}
+                caption={false}
+                sizes="(max-width: 540px) 52vw, 310px"
+              />
+              <div className={styles.callout}><strong>{label}</strong><p>{description}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <article className={`${styles.learningModule} ${styles.routineModule}`}>
+        <header>
+          <h3>Daily routine</h3>
+          <p>The routine puts the learning week up front. Students can open a class or exam directly, check the full schedule or browse by date.</p>
+        </header>
+        <div className={styles.routineVisuals}>
+          <Visual item={["paid", "Routine in the Paid homepage"]} crop={[125, 526]} />
+          <div className={styles.enlargement}>
+            <Visual item={["home-routine", "Weekly activities and the next class"]} sizes="(max-width: 700px) 85vw, 540px" />
+          </div>
+        </div>
+        <details className={styles.details}>
+          <summary>Full routine, calendar and activity details</summary>
+          <div className={styles.three}>
+            <Visual item={["routine", "Full routine"]} />
+            <Visual item={["calendar", "Class calendar"]} />
+            <Visual item={["activity-details", "Activity details"]} />
+          </div>
+        </details>
+      </article>
+
+      <article className={`${styles.learningModule} ${styles.subjectModule}`}>
+        <header>
+          <h3>Priority subjects</h3>
+          <p>Students choose and order their subjects. Progress, upcoming exams and current activities help them decide where to resume.</p>
+        </header>
+        <div className={styles.subjectVisuals}>
+          <Visual item={["home-subjects", "Resume a priority subject on Home"]} />
+          <Visual item={["selection", "Choose subjects"]} crop={[52, 450]} />
+        </div>
+        <details className={styles.details}>
+          <summary>Subject selection and ordering</summary>
+          <div className={styles.pair}>
+            <Visual item={["selection", "Choose subjects"]} />
+            <Visual item={["confirmation", "Set their order"]} />
+          </div>
+        </details>
+      </article>
+
+      <div className={styles.subsection}>
+        <header className={styles.sectionHead}>
+          <h3>From homepage to chapter</h3>
+          <p>Quarter status sets expectations for access. Students can narrow from course progress to subjects, chapters and the next activity.</p>
+        </header>
+        <ol className={`${styles.sequence} ${styles.continuity}`}>
+          <li><Visual item={["home-progress", "Homepage", "See which quarters are available."]} /></li>
+          <li><Visual item={["quarter", "Quarter", "Compare progress across subjects."]} crop={[0, 580]} /></li>
+          <li><Visual item={["subject", "Subject", "Browse chapters and learning resources."]} crop={[0, 580]} /></li>
+          <li><Visual item={["chapter", "Chapter", "Open an activity and continue learning."]} crop={[0, 580]} /></li>
+        </ol>
+        <details className={styles.details}>
+          <summary>Completed quarter view</summary>
+          <div className={styles.quarterDetail}>
+            <Visual item={["quarter-finished-screen", "Completed quarter", "Students can still revisit the subject grid after a quarter ends."]} />
+          </div>
+        </details>
+      </div>
+
+      <div className={styles.subsection}>
+        <header className={styles.sectionHead}>
+          <h3>Contextual interactions</h3>
+          <p>The header responds to scrolling, while discovery and Focus Hub give guidance a place in the learning flow.</p>
+        </header>
+        <article className={styles.module}>
+          <div className={styles.inlineHead}>
+            <h4>Collapsing header</h4>
+            <p>On scroll, the expanded hero gives way to the schedule while essential navigation stays in view. Scrolling back reveals course context again.</p>
+          </div>
+          <div className={`${styles.three} ${styles.headerStates}`} tabIndex={0} role="group" aria-label="Collapsing header states">
+            <Visual item={["expanded", "Expanded", "Course context on arrival."]} crop={[0, 514]} />
+            <Visual item={["collapsed", "Collapsed", "More room for the routine."]} crop={[0, 514]} />
+            <Visual item={["revealed", "Revealed", "Course context returns on reverse scroll."]} crop={[0, 514]} />
+          </div>
+        </article>
+        <div className={styles.interactionPair}>
+          <article className={styles.module}>
+            <h4>Guided discovery</h4>
+            <p>The four-step tour highlights the tools in place. Students can complete it, postpone it or dismiss it.</p>
+            <p className={styles.scrollHint}>Scroll to see all four steps.</p>
+            <div className={`${styles.pair} ${styles.discoveryStrip}`} tabIndex={0} role="group" aria-label="Guided discovery steps">
+              <Visual item={["classes", "1 · Classes", "Find the class entry point."]} crop={[75, 292]} />
+              <Visual item={["quiz", "2 · Practice Quiz", "Open a quiz to practise."]} crop={[75, 292]} />
+              <Visual item={["lessons", "3 · Animated Lessons", "Find animated explanations."]} crop={[75, 292]} />
+              <Visual item={["ebooks", "4 · Ebooks", "Find reading resources."]} crop={[75, 292]} />
+            </div>
+            <details className={styles.details}>
+              <summary>Tour completion</summary>
+              <Visual item={["tour-complete", "The confirmation returns attention to the routine."]} />
+            </details>
+          </article>
+          <article className={`${styles.module} ${styles.focusStates}`}>
+            <h4>Focus Hub</h4>
+            <p>Focus Hub can surface one action, signal several, confirm completion or give the space back to learning.</p>
+            <div className={styles.pair}>
+              <Visual item={["focus", "Active"]} crop={[155, 175]} />
+              <Visual item={["focus-many", "Multiple"]} crop={[155, 175]} />
+              <Visual item={["focus-complete", "Completed"]} crop={[155, 175]} />
+              <Visual item={["focus-none", "Inactive"]} crop={[155, 175]} />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function ShikhoCaseStudy() {
-  const study = shikhoCaseStudy;
   const nextProject = projects.find((project) => project.slug === "shikho-report-card");
 
   return (
-    <main id="main-content" className={`case-study ${styles.study}`}>
-      <section className="case-hero page-shell" aria-labelledby="shikho-title">
-        <a className="case-back text-link" href="/#selected-work" data-reveal="copy">
-          <span aria-hidden="true">←</span> Selected work
-        </a>
-        <p className="eyebrow case-eyebrow">{study.eyebrow}</p>
-        <div className="case-hero-copy" data-reveal="copy">
-          <h1 id="shikho-title">{study.title}</h1>
-          <p className="case-hero-headline">{study.headline}</p>
-          <p className="case-hero-intro">{study.introduction}</p>
+    <main id="main-content" className={`page-shell ${styles.study}`}>
+      <section id="overview" className={styles.overview} aria-labelledby="shikho-title">
+        <Link className={`text-link ${styles.back}`} href="/#selected-work"><span aria-hidden="true">←</span> Selected work</Link>
+        <p className={`eyebrow ${styles.eyebrow}`}>{study.eyebrow}</p>
+        <h1 id="shikho-title">{study.title}</h1>
+        <div className={styles.heroLead}>
+          <p>{study.headline}</p>
+          <p>{study.introduction}</p>
         </div>
-        <dl className="case-metadata">
-          {study.metadata.map(([label, value]) => (
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-          ))}
+        <dl className={styles.metadata}>
+          {study.metadata.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
-        <div className={styles.hero} data-reveal="frame">
-          <Visual item={["free", "Free User"]} />
-          <Visual item={["paid", "Paid User"]} priority />
-          <Visual item={["expired", "Trial Expired User"]} />
+        <div className={styles.hero}>
+          <Visual item={["free", "Free User"]} crop={[0, 306]} sizes="(max-width: 540px) 37vw, 280px" />
+          <Visual item={["paid", "Paid User"]} crop={[0, 655]} sizes="(max-width: 540px) 54vw, 350px" priority />
+          <Visual item={["expired-header", "Trial Expired User"]} sizes="(max-width: 540px) 37vw, 280px" />
+        </div>
+        <div id="design-scope" className={styles.scope}>
+          <p className={`eyebrow ${styles.eyebrow}`}>Documented design scope</p>
+          <dl>
+            {shikhoDesignScope.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
         </div>
       </section>
 
-      <div className={`page-shell ${styles.openingScope}`}>
-        <p className="eyebrow">Documented design scope</p>
-        <dl className={styles.scope}>
-          <div><dt>Component sets</dt><dd>41</dd></div>
-          <div><dt>Designed variants</dt><dd>255</dd></div>
-          <div><dt>Homepage contexts</dt><dd>7</dd></div>
-        </dl>
-      </div>
-
-      <section aria-labelledby="student-chapter">
-        <ChapterHeading id="student-chapter" number="01">Designing for different student realities</ChapterHeading>
-        <section className={`case-context page-shell ${styles.context}`} aria-labelledby="shikho-context">
-          <h3 id="shikho-context" className="eyebrow">Context</h3>
-          <div className={styles.prose}>{study.context.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-        </section>
-        <section className={`case-challenge page-shell ${styles.challenge}`} aria-labelledby="shikho-challenge" data-reveal="copy">
-          <span className="eyebrow">The core challenge</span>
-          <h3 id="shikho-challenge" className={styles.challengeTitle}>{study.challenge.title}</h3>
-          <p>{study.challenge.copy}</p>
-        </section>
-
-        <Story id="shikho-adaptive" label="Adaptive homepage" subheading title="Different needs. One familiar experience." copy={[
-          "I designed a shared homepage structure that adapts its content, priorities and available actions to the student’s situation.",
-          "Active learners can continue studying, new learners can discover what Shikho offers, and students whose access changes can see their status and what to do next.",
-        ]}>
-          <Sequence items={homepageContexts.slice(0, 3)} variant="featured" />
-          <Sequence items={homepageContexts.slice(3)} variant="compact" />
-        </Story>
-
-      </section>
-
-      <section aria-labelledby="learning-chapter">
-        <ChapterHeading id="learning-chapter" number="02">Making the next learning action obvious</ChapterHeading>
-        <Story id="shikho-architecture" label="Information architecture" subheading title="Designed around the next learning action." copy={[
-          "The active-learning homepage follows a practical hierarchy. Students orient themselves, see what’s happening today, return to priority subjects and check their progress before exploring supporting tools.",
-          "Each module has a distinct purpose and a place in that sequence.",
-        ]}>
-          <ol className={styles.hierarchy} data-reveal="frame">
-            {homepageHierarchy.map(([key, label, description], index) => (
-              <li key={key}>
-                <div><span className="eyebrow">{String(index + 1).padStart(2, "0")}</span><h4>{label}</h4><p>{description}</p></div>
-                <Visual item={[key, label]} />
-              </li>
-            ))}
-          </ol>
-        </Story>
-
-        <Story id="shikho-routine" label="Daily learning" subheading title="Putting today’s learning at the front." copy={[
-          "The routine provides a compact view of the learning week, making scheduled classes, exams and activity states easier to scan.",
-          "From the homepage, students can open the full routine, the calendar or an individual activity without first navigating through a separate content catalogue.",
-        ]}>
-          <Sequence items={[
-            ["home-routine", "Today on the homepage"],
-            ["routine", "Full routine", "See scheduled activities and their status."],
-            ["calendar", "Class calendar", "Browse the learning schedule by date."],
-            ["activity-details", "Activity details", "Open an activity from the schedule."],
-          ]} variant="compact" />
-          <div className={styles.substory}>
-            <header className={styles.lead} data-reveal="copy">
-              <h4>Helping students return to what they started.</h4>
-              <p>Students can select and order the subjects that matter to them. Progress, upcoming exams and current activities help them see where to resume.</p>
-            </header>
-            <Sequence items={[
-              ["selection", "Choose subjects"],
-              ["confirmation", "Set their order"],
-              ["home-subjects", "Resume a priority subject on Home"],
-            ]} variant="featured" />
-          </div>
-        </Story>
-
-        <Story id="shikho-continuity" label="Learning continuity" subheading title="From the big picture to the next chapter." copy={[
-          "Students can move from overall academic progress into individual quarters, subjects and chapters, with activities and resources available at the relevant level.",
-          "A consistent set of status cues shows whether a quarter is completed, ongoing, upcoming or unavailable.",
-        ]}>
-          <Sequence items={[
-            ["home-progress", "Homepage", "See the status of each quarter."],
-            ["quarter", "Quarter", "Compare progress across subjects at a glance."],
-            ["subject", "Subject", "Browse chapters and learning resources."],
-            ["chapter", "Chapter", "Open an activity and continue learning."],
-          ]} variant="progress" />
-          <div className={styles.tourCompletion}>
-            <Visual item={["quarter-finished-screen", "Completed quarter", "The same subject grid remains available after the quarter is complete."]} sizes="(max-width: 620px) 42vw, 250px" />
-          </div>
-        </Story>
-
-        <Story id="shikho-interaction" label="Interaction design" subheading title="A homepage that makes room for learning." copy={[
-          "As students scroll through content, the expanded hero collapses to make room for learning modules while keeping essential navigation in view. Scrolling back reveals the contextual header.",
-        ]}>
-          <Sequence items={[
-            ["expanded", "Expanded", "Course context and guidance are visible on arrival."],
-            ["collapsed", "Collapsed", "More of the routine and subject area fits on screen."],
-            ["revealed", "Revealed on reverse scroll", "Course context returns above the content."],
-          ]} />
-        </Story>
-
-        <Story id="shikho-discovery" label="Guidance & discovery" subheading title="Introduce features where they actually live." copy={[
-          "The four-step guide introduces Classes, Practice Quiz, Animated Lessons and Ebooks through their homepage entry points. Students can finish the guide, postpone it or dismiss it.",
-        ]}>
-          <Sequence items={[
-            ["classes", "01 · Classes"],
-            ["quiz", "02 · Practice Quiz"],
-            ["lessons", "03 · Animated Lessons"],
-            ["ebooks", "04 · Ebooks"],
-          ]} variant="compact" />
-          <div className={styles.tourCompletion}>
-            <Visual item={["tour-complete", "Discovery complete", "A confirmation marks the end of the guide and returns attention to the routine."]} />
-          </div>
-          <div className={styles.substory}>
-            <header className={styles.lead} data-reveal="copy">
-              <h4>Relevant guidance, without unnecessary noise.</h4>
-              <p>Focus Hub gives important prompts and next actions a home. It can surface one item or signal that there are several, then give the space back to learning when there’s no active item.</p>
-            </header>
-            <Sequence items={[
-              ["focus", "One active prompt"],
-              ["focus-many", "Multiple active prompts"],
-              ["focus-complete", "Prompt completed"],
-              ["focus-none", "No active prompt"],
-            ]} variant="compact" />
-          </div>
-        </Story>
-
-      </section>
-
-      <section aria-labelledby="architecture-chapter">
-        <ShikhoArchitecture />
-
-        <Story id="shikho-recovery" label="Exceptional states" subheading title="The experience when things don’t go as planned." copy={[
-          "I designed for days with nothing scheduled, periods of loading or interrupted connectivity, and changes to course access. Each state explains what’s happening and provides a relevant next action where one is available.",
-          "These designs cover trial expiration, installment payments, course completion and complimentary access.",
-        ]}>
-          <Sequence items={[
-            ["no-content", "Content unavailable", "An empty state explains why there is nothing to open."],
-            ["completed", "Course completed", "The homepage recognizes completion and shows learning progress."],
-            ["recovery", "Trial access expired", "Students can review options for regaining access."],
-            ["payment", "Installment payment", "Students can see the payment details and how to proceed."],
-            ["loading", "Homepage loading", "A skeleton preserves the structure of the learning modules."],
-            ["offline", "Offline", "The splash screen explains the connection issue and offers a retry."],
-          ]} variant="recovery" />
-        </Story>
-
-      </section>
-
-      <section className={`case-closing page-shell ${styles.closing}`} aria-label="My role and outcome">
-        <div data-reveal="copy">
-          <h2 className="eyebrow">My role</h2>
-          <ul>{study.role.map((item) => <li key={item}>{item}</li>)}</ul>
-        </div>
-        <div data-reveal="copy">
-          <h2 className="eyebrow">Outcome</h2>
-          {study.outcome.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </div>
-      </section>
-
-      <section className={`page-shell ${styles.reflection}`} aria-labelledby="shikho-reflection">
-        <h2 id="shikho-reflection">The homepage is more than a collection of modules.</h2>
-        <div className={styles.prose}>
-          <p>The most important shift was to approach the homepage as a decision point. What matters to this student right now? What can they access? What should happen next?</p>
-          <p>Designing around those questions helped connect a complex learning experience through a consistent and adaptable interface.</p>
-        </div>
-      </section>
-
-      <nav className={`case-next page-shell ${styles.next}`} aria-label="Next project">
-        <span className="eyebrow">Next project</span>
-        {nextProject?.href && (
-          <a className="case-next-link" href={nextProject.href}>
-            {nextProject.title} <span aria-hidden="true">→</span>
-          </a>
-        )}
+      <nav className={styles.index} aria-label="Case study sections">
+        <a href="#overview">Overview</a>
+        <a href="#experience">Experience</a>
+        <a href="#system">System</a>
+        <a href="#outcome">Outcome</a>
       </nav>
+
+      <section id="context" className={`${styles.section} ${styles.challenge}`} aria-labelledby="context-title">
+        <div>
+          <p className={`eyebrow ${styles.eyebrow}`}>Context and challenge</p>
+          <h2 id="context-title">{study.challenge}</h2>
+        </div>
+        <div className={styles.prose}>
+          {study.context.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+      </section>
+
+      <section id="experience" className={styles.section} aria-labelledby="experience-title">
+        <SectionHead id="experience-title" title="One homepage, seven student contexts">
+          <p>The shared homepage structure adapts its content, priorities and available actions to each student’s situation.</p>
+        </SectionHead>
+        <ShikhoExperienceExplorer />
+      </section>
+
+      <LearningExperience />
+      <ShikhoArchitecture />
+
+      <section id="exceptional-states" className={styles.section} aria-labelledby="states-title">
+        <SectionHead id="states-title" title="Exceptional states">
+          <p>Empty, interrupted and restricted experiences explain what happened and give students a relevant next action where one is available.</p>
+        </SectionHead>
+        <div className={styles.stateEditorial}>
+          <div className={styles.stateScenes}>
+            <Visual item={["no-content", "No content or activity", "An empty state explains why there is nothing to open."]} crop={[76, 330]} />
+            <Visual item={["completed", "Course completion", "Completion is acknowledged alongside course progress."]} crop={[0, 330]} />
+            <Visual item={["loading", "Loading", "Skeletons preserve the shape of the learning modules."]} crop={[186, 418]} />
+          </div>
+          <div className={styles.stateSignals}>
+            <Visual item={["offline", "Connectivity", "A retry appears in the offline banner."]} crop={[0, 74]} />
+            <Visual item={["trial-ended", "Expired access", "The trial-ended banner offers enrollment."]} />
+            <Visual item={["installment-ended", "Payment recovery", "The overdue installment banner points to payment."]} />
+          </div>
+        </div>
+        <details className={styles.details}>
+          <summary>Supporting empty and recovery screens</summary>
+          <div className={styles.stateGrid}>
+            <Visual item={["empty", "No scheduled activity"]} />
+            <Visual item={["offline", "Offline splash screen"]} />
+            <Visual item={["recovery", "Trial recovery options"]} />
+            <Visual item={["payment", "Installment payment details"]} />
+          </div>
+        </details>
+      </section>
+
+      <section id="outcome" className={styles.section} aria-labelledby="outcome-title">
+        <SectionHead id="outcome-title" title="Contribution and outcome" />
+        <div className={styles.pair}>
+          <div className={styles.prose}>
+            <h3>My contribution</h3>
+            <p>{study.contribution}</p>
+          </div>
+          <div className={styles.prose}>
+            <h3>What shipped</h3>
+            <p>{study.outcome[0]}</p>
+            <p>{study.outcome[1]}</p>
+          </div>
+        </div>
+        <div className={styles.reflection}>
+          <h3>The homepage as a decision point</h3>
+          <p>What matters to this student right now? What can they access? What should happen next? These questions helped me connect the learning modules through a consistent, adaptable interface.</p>
+        </div>
+        <nav className={styles.next} aria-label="Next project">
+          <span className={`eyebrow ${styles.eyebrow}`}>Next project</span>
+          {nextProject?.href && (
+            <Link className="case-next-link" href={nextProject.href}>{nextProject.title} <span aria-hidden="true">→</span></Link>
+          )}
+        </nav>
+      </section>
     </main>
   );
 }
