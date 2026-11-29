@@ -1,0 +1,109 @@
+.demo {
+  --chart-blue: #2c65cb;
+  --chart-accent: #bc4163;
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1rem, 3.2vw, 2.75rem);
+  background: #fcfdff;
+  color: var(--ink);
+  border: 1px solid #d9e2ef;
+  border-radius: .65rem;
+}
+
+.demoHead, .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .8rem 1rem;
+}
+
+.demoHead { align-items: center; }
+.demoHead h4 { font-size: clamp(1.45rem, 2.4vw, 2rem); margin-top: .2rem; }
+.demoLabel { font-size: .8rem; color: var(--muted); }
+.switch { display: flex; flex-wrap: wrap; gap: .2rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.switch legend, .comparison > label { display: block; margin-bottom: .35rem; font-size: .8rem; color: var(--muted); }
+.switch label { position: relative; cursor: pointer; }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.srOnly {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.switch span, .demo button:not(.point), .comparison select {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .4rem .7rem;
+  background: #f1f4f9;
+  border: 1px solid transparent;
+  border-radius: .36rem;
+  color: #29374d;
+  font-size: .83rem;
+}
+.switch input:checked + span { background: #315bc2; color: white; }
+.switch input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.demo button:not(.point), .comparison select { cursor: pointer; }
+.comparison > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.comparison select { padding-right: .9rem; border-color: #ccd7e7; }
+.comparison button:not(.point) { background: transparent; text-decoration: underline; text-underline-offset: .2em; }
+
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; font-size: .8rem; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: .5rem; }
+.legend i { width: 1.4rem; border-top: 2px solid var(--chart-blue); }
+.legend i.dashed { border-top: 2px dashed var(--chart-accent); }
+
+.chart { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); column-gap: .6rem; row-gap: .25rem; }
+.axis { display: flex; flex-direction: column; justify-content: space-between; color: #566781; text-align: right; font-size: .74rem; }
+.plot { position: relative; margin-block: .6rem; }
+.plot svg { display: block; width: 100%; height: clamp(10.5rem, 21vw, 17rem); overflow: visible; }
+.gridline { stroke: #dfe6f0; stroke-width: 1; stroke-dasharray: 3 3; }
+.currentLine, .comparisonLine { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.currentLine { stroke: var(--chart-blue); }
+.comparisonLine { stroke: var(--chart-accent); stroke-dasharray: 5 4; }
+
+.point {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.point span { width: .58rem; height: .58rem; border: 1px solid var(--chart-blue); border-radius: 50%; background: #fff; }
+.point:hover span, .point[aria-pressed="true"] span { border-width: 2px; background: var(--chart-blue); box-shadow: 0 0 0 3px #fff; }
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  bottom: .45rem;
+  display: grid;
+  gap: .05rem;
+  width: 9.6rem;
+  transform: translateX(-50%);
+  padding: .55rem .7rem;
+  border-radius: .35rem;
+  background: #172849;
+  color: white;
+  font-size: .75rem;
+  pointer-events: none;
+}
+.xLabels { position: relative; grid-column: 2; min-height: 1.2rem; color: #566781; font-size: .74rem; }
+.xLabels span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+
+.timeline { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .8rem; color: var(--muted); text-align: center; }
+.timeline button:disabled:not(.point) { color: #798397; background: #f5f7fa; cursor: default; }
+.readout { min-height: 2.4em; padding-top: .75rem; border-top: 1px solid #d9e2ef; font-size: .85rem; color: #344660; }
+
+@media (max-width: 530px) {
+  .chart { grid-template-columns: 1.85rem minmax(0, 1fr); column-gap: .35rem; }
+  .switch span, .demo button:not(.point), .comparison select { padding-inline: .5rem; }
+}

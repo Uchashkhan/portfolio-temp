@@ -19,13 +19,9 @@ export const reportCardCaseStudy = {
     copy: "Students need to understand what contributes to their performance, where they can improve and what to do next. The challenge was to make those answers easy to find on a mobile screen.",
   },
   role: [
-    "Redesigned the Report Card’s information architecture and performance reporting.",
-    "Structured academic information across overall, subject and chapter levels.",
-    "Designed ways to present scores, ranks, grades and learning progress.",
-    "Designed comparative charts and interactions for exploring data points.",
-    "Connected academic insights with learning recovery pathways.",
-    "Designed reusable UI patterns and supporting exceptional states.",
-    "Worked with Product and Engineering to prepare the experience for launch.",
+    "Restructured academic reporting across overall, subject and chapter levels and designed how scores, ranks, grades and progress appear.",
+    "Designed comparative charts, point inspection and learning recovery pathways.",
+    "Designed reusable patterns and exceptional states. Worked with Product and Engineering to prepare the experience for launch.",
   ],
   outcome: "The redesigned Report Card launched in the Shikho app. It brings academic performance, learning progress and relevant next actions into one experience, so students can move from reviewing their results to deciding what to work on.",
 } as const;

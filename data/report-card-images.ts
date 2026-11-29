@@ -50,4 +50,11 @@ export const reportCardImages = {
   "profile": [412, 433],
   "share": [372, 677],
   "rankfilter": [412, 306],
+  "weak-empty": [267, 181],
+  "video-empty": [294, 207],
+  "archived-cta": [384, 82],
+  "full-empty": [372, 296],
+  "weak-rule": [412, 360],
+  "expired-banner": [412, 93],
+  "partial-note": [372, 70],
 } as const;
